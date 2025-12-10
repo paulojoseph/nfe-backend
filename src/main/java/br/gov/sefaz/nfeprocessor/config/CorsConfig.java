@@ -8,8 +8,12 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/**") // Libera tudo
-                .allowedOrigins("http://localhost:4200") // Porta do Angular
-                .allowedMethods("GET", "POST", "PUT", "DELETE");
+        registry.addMapping("/**")
+                // ATENÇÃO: Troquei .allowedOrigins(...) por .allowedOriginPatterns("*")
+                // allowedOriginPatterns("*") é mais robusto em versões novas do Spring para liberar tudo
+                .allowedOriginPatterns("*")
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedHeaders("*")
+                .allowCredentials(true);
     }
 }
